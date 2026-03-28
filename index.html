@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Shorts Content Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .prompt-card {
+            transition: all 0.3s ease;
+            transform: translateY(0);
+        }
+        .prompt-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .copy-btn {
+            transition: all 0.2s ease;
+        }
+        .copy-btn:active {
+            transform: scale(0.95);
+        }
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        select {
+            background-color: rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+        }
+        select option {
+            background-color: rgba(102, 126, 234, 0.9) !important;
+            color: white !important;
+            padding: 8px;
+        }
+        select option:hover,
+        select option:checked {
+            background-color: rgba(118, 75, 162, 0.9) !important;
+            color: white !important;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <!-- Header -->
+    <header class="glass-effect text-white py-6 px-4 shadow-lg">
+        <div class="container mx-auto">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fab fa-youtube text-3xl"></i>
+                    <h1 class="text-2xl font-bold">Shorts Content Generator</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm opacity-90">Transform ideas into viral content</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Input Section -->
+        <section class="mb-8">
+            <div class="glass-effect rounded-2xl p-6 text-white">
+                <h2 class="text-xl font-semibold mb-4 flex items-center">
+                    <i class="fas fa-lightbulb mr-2"></i>
+                    Enter Your Idea
+                </h2>
+                <div class="space-y-4">
+                    <textarea 
+                        id="ideaInput" 
+                        placeholder="Describe your YouTube Shorts idea (e.g., '5 tips for better sleep', 'quick morning routine', 'funny cat compilation')"
+                        class="w-full p-4 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/60 focus:outline-none focus:border-white/40 transition-colors resize-none"
+                        rows="4"
+                    ></textarea>
+                    
+                    <!-- Niche and Style Selection -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-white text-sm font-medium mb-2">
+                                <i class="fas fa-bullseye mr-1"></i>
+                                Select Niche
+                            </label>
+                            <select id="nicheSelect" class="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white focus:outline-none focus:border-white/40">
+                                <option value="general">General</option>
+                                <option value="education">Education & Learning</option>
+                                <option value="entertainment">Entertainment & Comedy</option>
+                                <option value="fitness">Fitness & Health</option>
+                                <option value="cooking">Cooking & Food</option>
+                                <option value="tech">Technology & Gadgets</option>
+                                <option value="beauty">Beauty & Fashion</option>
+                                <option value="travel">Travel & Adventure</option>
+                                <option value="business">Business & Finance</option>
+                                <option value="gaming">Gaming & Esports</option>
+                                <option value="lifestyle">Lifestyle & Wellness</option>
+                                <option value="diy">DIY & Crafts</option>
+                                <option value="pets">Pets & Animals</option>
+                                <option value="science">Science & Nature</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white text-sm font-medium mb-2">
+                                <i class="fas fa-palette mr-1"></i>
+                                Select Style
+                            </label>
+                            <select id="styleSelect" class="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white focus:outline-none focus:border-white/40">
+                                <option value="modern">Modern & Clean</option>
+                                <option value="cinematic">Cinematic & Dramatic</option>
+                                <option value="vintage">Vintage & Retro</option>
+                                <option value="minimalist">Minimalist & Simple</option>
+                                <option value="bold">Bold & Vibrant</option>
+                                <option value="elegant">Elegant & Sophisticated</option>
+                                <option value="playful">Playful & Fun</option>
+                                <option value="professional">Professional & Corporate</option>
+                                <option value="artistic">Artistic & Creative</option>
+                                <option value="urban">Urban & Street Style</option>
+                                <option value="nature">Nature & Organic</option>
+                                <option value="futuristic">Futuristic & Tech</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <select id="contentType" class="px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white focus:outline-none focus:border-white/40">
+                            <option value="all">All Content Types</option>
+                            <option value="script">Script Only</option>
+                            <option value="image">AI Image Prompts</option>
+                            <option value="video">AI Video Prompts</option>
+                        </select>
+                        <button 
+                            onclick="generateContent()" 
+                            class="px-6 py-2 bg-white text-purple-600 rounded-lg font-semibold hover:bg-opacity-90 transition-all duration-200 flex items-center space-x-2"
+                        >
+                            <i class="fas fa-magic"></i>
+                            <span>Generate AI Content</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="hidden">
+            <div class="flex flex-col items-center justify-center py-12">
+                <div class="loading-spinner mb-4"></div>
+                <p class="text-white text-lg">Generating your content...</p>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="hidden space-y-6">
+            <!-- Script Section -->
+            <div id="scriptSection" class="prompt-card glass-effect rounded-2xl p-6 text-white fade-in">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold flex items-center">
+                        <i class="fas fa-file-alt mr-2"></i>
+                        Script
+                    </h3>
+                    <button onclick="copyToClipboard('scriptOutput')" class="copy-btn px-3 py-1 bg-white/20 rounded-lg hover:bg-white/30 transition-colors">
+                        <i class="fas fa-copy mr-1"></i>
+                        Copy
+                    </button>
+                </div>
+                <div id="scriptOutput" class="bg-white/10 rounded-lg p-4 min-h-[100px] whitespace-pre-wrap"></div>
+            </div>
+
+            <!-- Image Prompts Section -->
+            <div id="imageSection" class="prompt-card glass-effect rounded-2xl p-6 text-white fade-in">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold flex items-center">
+                        <i class="fas fa-image mr-2"></i>
+                        AI Image Prompts
+                        <span class="ml-2 text-xs bg-white/20 px-2 py-1 rounded-full">Midjourney • DALL-E • Stable Diffusion</span>
+                    </h3>
+                    <button onclick="copyToClipboard('imageOutput')" class="copy-btn px-3 py-1 bg-white/20 rounded-lg hover:bg-white/30 transition-colors">
+                        <i class="fas fa-copy mr-1"></i>
+                        Copy All
+                    </button>
+                </div>
+                <div id="imageOutput" class="bg-white/10 rounded-lg p-4 min-h-[100px] whitespace-pre-wrap"></div>
+            </div>
+
+            <!-- Video Prompts Section -->
+            <div id="videoSection" class="prompt-card glass-effect rounded-2xl p-6 text-white fade-in">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold flex items-center">
+                        <i class="fas fa-video mr-2"></i>
+                        AI Video Prompts
+                        <span class="ml-2 text-xs bg-white/20 px-2 py-1 rounded-full">RunwayML • Pika Labs • Sora</span>
+                    </h3>
+                    <button onclick="copyToClipboard('videoOutput')" class="copy-btn px-3 py-1 bg-white/20 rounded-lg hover:bg-white/30 transition-colors">
+                        <i class="fas fa-copy mr-1"></i>
+                        Copy All
+                    </button>
+                </div>
+                <div id="videoOutput" class="bg-white/10 rounded-lg p-4 min-h-[100px] whitespace-pre-wrap"></div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="text-center py-16">
+            <i class="fas fa-rocket text-6xl text-white/50 mb-4"></i>
+            <h3 class="text-xl font-semibold text-white mb-2">Ready to create viral content?</h3>
+            <p class="text-white/70">Enter your idea above and let AI generate optimized scripts, image prompts for Midjourney/DALL-E, and video prompts for RunwayML/Sora for your YouTube Shorts</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-effect text-white py-6 px-4 mt-12">
+        <div class="container mx-auto text-center">
+            <p class="text-sm opacity-80">© 2024 Shorts Content Generator | Transform ideas into engaging content</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
